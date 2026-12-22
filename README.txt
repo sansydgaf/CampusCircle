@@ -1,7 +1,45 @@
-Swiggy Campus Circle prototype
+# Swiggy Campus Circle
 
+A campus food network that turns nearby hostel demand into better prices, shared delivery trips and less wasted food.
+
+Built as a concept for **Food for Thought 2.0 (Swiggy)**. This is a student prototype, not a Swiggy product.
+
+## The problem
+Students often order alone, even when they share a drop point. In our KIIT survey of 85 students:
+
+| Finding | Share |
+|---|---|
+| Dropped a cart over price | 78% |
+| Would join a nearby pool | 84% |
+| Want end-of-day deals | 72% |
+
+## Features
+- **Find Your Food Mate:** join a pool for your drop point. The price falls as paid orders arrive (5% at 4, 10% at 7, 20% at 11).
+- **Smart Batch:** orders share a rider only if none waits too long. Otherwise the batch splits.
+- **Last Call Deals:** eligible unsold food at a lower price, with a quantity limit and expiry lock. Never leftovers.
+- **Impact calculator:** test how students, order frequency and live weeks change orders and order value.
+
+## Run it
 1. Unzip the folder.
-2. Open index.html in any browser. No installation or internet needed.
+2. Open `index.html` in a modern browser. No installation or internet connection is needed.
 
-All orders, prices and payments are simulated.
-To host free: upload the folder to Netlify Drop.
+## Two-minute demo
+1. In Food Mate, pay and join a pool, then add neighbour orders until the price drops.
+2. In Smart Batch, raise the Wow! China delay until it gets its own trip.
+3. In Last Call, buy a portion and let the 90-second window close.
+4. In Impact, adjust the live weeks.
+
+## Built with
+HTML, CSS and JavaScript in a single file, with no frameworks.
+
+## What is simulated
+Orders, restaurants' offers, prices, payments, PINs and timings are sample data. Data resets on reload. There is no backend, Swiggy or MCP integration, or machine learning model. Smart Batch uses a simple ready-time rule.
+
+## Next steps
+- Add a backend for real shared pools and individual orders.
+- Collect restaurant timestamps to predict preparation times.
+- Check route, ETA, capacity and rider pay before batching.
+- Get restaurant, campus, platform, FSSAI and legal approvals before a live pilot.
+
+## Pilot success gates
+20%+ join-to-order rate, 40%+ repeat use in 30 days, 90%+ on-time delivery, and rider pay no worse than before.
