@@ -32,6 +32,48 @@ Students often order alone, even when they share a drop point. In our KIIT surve
 ## Built with
 HTML, CSS and JavaScript in a single file, with no frameworks.
 
+## Architecture
+
+### Current prototype
+Everything runs in the browser, inside `index.html`.
+
+```mermaid
+flowchart LR
+  U[User input] --> J[JavaScript logic]
+  J --> S[In-memory data]
+  S --> J
+  J --> P[Updated page]
+```
+
+- **Interface:** HTML sections for each feature, styled with CSS.
+- **Logic:** JavaScript reacts to buttons, menus and sliders.
+- **Data:** pool counts and PINs, kept separately for each drop point and food, plus Last Call stock and time left.
+
+### Functions
+
+| Function | What it does |
+|---|---|
+| `key()` | Identifies the selected drop point and food |
+| `pool()` | Gets that pool, creating it with 3 sample orders |
+| `off(n)` | Returns the discount for `n` paid orders |
+| `mate()` | Redraws the count, discount ladder, price and PIN |
+| `batch()` | Sorts orders by ready time and groups those within the waiting limit of the trip's first order |
+| `lc()` | Shows stock and time left, and locks buying at zero |
+| `reset()` | Restarts Last Call with 5 portions and 90 seconds |
+| `impact()` | Calculates orders (students x monthly orders x weeks x 12/52) and order value at 200 rupees each |
+
+### Proposed live system (not built)
+
+```mermaid
+flowchart TD
+  A[Student app] --> B[Campus Circle backend]
+  R[Restaurant dashboard] --> B
+  B --> D[(Pools, orders, listings)]
+  B --> E[Batching engine]
+  E --> F[Delivery partners]
+  B --> W[Authorised Swiggy services: checkout and tracking]
+```
+
 ## What is simulated
 Orders, restaurants' offers, prices, payments, PINs and timings are sample data. Data resets on reload. There is no backend, Swiggy or MCP integration, or machine learning model. Smart Batch uses a simple ready-time rule.
 
