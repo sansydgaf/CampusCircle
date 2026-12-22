@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swiggy Campus Circle — student concept</title><style>
+:root{--o:#ff5200;--p:#2b1b2e;--bg:#fff6ee;--c:#fff;--g:#176b43;--m:#6d5d6e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.55 "Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--p)}
+nav{position:sticky;top:0;background:var(--p);padding:12px 5%;display:flex;gap:18px;flex-wrap:wrap;z-index:2}nav a{color:#fff;text-decoration:none}nav b{color:#fff;margin-right:auto}
+header{background:var(--o);color:#fff;padding:64px 5%}h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1;margin:0 0 16px}h2{font-size:2rem;line-height:1.15;margin:0 0 8px}h3{margin:0 0 6px}
+section{padding:52px 5%;max-width:1150px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.box{background:var(--c);border:2px solid var(--p);border-radius:14px;padding:18px}.big{font-size:2.4rem;font-weight:700;display:block}small,.mute{color:var(--m)}
+button,.btn{font:inherit;font-weight:700;background:var(--p);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.45;cursor:default}button.alt{background:#fff;color:var(--p);border:2px solid var(--p)}:focus-visible{outline:3px solid #1667d9;outline-offset:2px}
+select,input{font:inherit;padding:8px;max-width:100%}.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0}.ladder div{border-bottom:8px solid #e8dcd3;font-size:.85rem}.ladder .on{border-color:var(--g);font-weight:700}
+.pin{font-size:1.6rem;color:var(--g);font-weight:700}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}
+</style></head><body>
+<nav><b>Campus Circle</b><a href="#mate">Food Mate</a><a href="#batch">Smart Batch</a><a href="#last">Last Call</a><a href="#impact">Impact</a><a href="#plan">Plan</a></nav>
+<header><h1>Craving together?<br>Order smarter.</h1><p>Nearby hostel demand becomes better prices, shared trips and less wasted food.</p><a class="btn" href="#mate">Try the demo</a><p>Student concept for Food for Thought 2.0. Not a live Swiggy product. Restaurants, prices and orders are simulated.</p></header>
+
+<section><h2>Students order alone, even when they share a drop point</h2><p class="mute">From our KIIT survey and interviews.</p><div class="grid">
+<div class="box"><span class="big">85</span>students surveyed</div><div class="box"><span class="big">78%</span>dropped a cart over price</div><div class="box"><span class="big">84%</span>would join a nearby pool</div><div class="box"><span class="big">72%</span>want end-of-day deals</div></div></section>
+
+<section id="mate"><h2>Find Your Food Mate</h2><p>Join a pool and watch the price fall as paid orders arrive. No names or numbers are shown.</p>
+<label>Drop point <select id="zone"><option>QC-1</option><option>QC-2</option><option>QC-4</option></select></label> <label>Craving <select id="food"><option value="Momos,160">Momos</option><option value="Waffle,200">Waffle</option><option value="Biryani,240">Biryani</option></select></label>
+<div class="box" style="margin-top:16px"><h3 id="title"></h3><div id="status" aria-live="polite"></div><div class="ladder" id="ladder"></div><p class="big" id="price"></p><p><small>Sample item price before fees and taxes.</small></p>
+<button id="join">Pay and join pool</button> <button class="alt" id="friend">Simulate a neighbour’s paid order</button><p id="pin" class="pin" aria-live="polite"></p></div></section>
+
+<section id="batch"><h2>Smart Batch</h2><p>One rider collects from nearby restaurants only if no order waits too long. Change the delay and see the batch split.</p>
+<label>Wow! China delay: <b id="dv"></b> min <input type="range" id="delay" min="0" max="20" value="0"></label><br><label>Longest food may wait: <b id="wv"></b> min <input type="range" id="wait" min="3" max="15" value="8"></label>
+<div class="grid" id="trips" aria-live="polite"></div><p><small>Simplified rule using ready times only. A live version also checks route, ETA, capacity and rider pay.</small></p></section>
+
+<section id="last"><h2>Last Call Deals</h2><p>Eligible unsold food, never leftovers. The listing locks when its safe window ends.</p><div class="box"><h3>Paneer chilli, 1 portion</h3><p><s>₹250</s> <span class="big">₹150</span><span id="left"></span></p><p><small>Contains dairy and soy (sample). Demo window is 90 seconds.</small></p><button id="buy">Buy one portion</button> <button class="alt" id="reset">Restart demo</button><p class="pin" id="code" aria-live="polite"></p></div></section>
+
+<section id="impact"><h2>Test our pilot assumptions</h2><p>Move the sliders. These are targets to test, not results.</p>
+<label>Students <b id="sv"></b><br><input type="range" id="s" min="100" max="1000" step="50" value="500"></label><br><label>Orders per student each month <b id="fv"></b><br><input type="range" id="f" min="1" max="6" value="3"></label><br><label>Live weeks <b id="kv"></b><br><input type="range" id="k" min="4" max="12" value="8"></label>
+<div class="grid"><div class="box"><span class="big" id="orders"></span>orders</div><div class="box"><span class="big" id="gmv"></span>order value at ₹200 each</div></div></section>
+
+<section id="plan"><h2>From campus test to scale</h2><div class="grid">
+<div class="box"><h3>Weeks 1–4: build</h3>Survey, map drop points, interview restaurants and build the Food Mate MVP with simulated pools.</div>
+<div class="box"><h3>Weeks 5–12: pilot</h3>One or two evening windows. Live batching and Last Call only after approvals and safety checks.</div>
+<div class="box"><h3>Months 4–12: scale</h3>Add clusters and campuses only if rider pay, ETA and margin gates pass.</div></div>
+<div class="grid"><div class="box"><h3>Success gates</h3>20%+ join-to-order, 40%+ repeat in 30 days, 90%+ on time, rider pay not worse.</div><div class="box"><h3>Risks and fixes</h3>Low demand: fixed windows. Delays: split the batch. Unsafe surplus: expiry lock.</div><div class="box"><h3>Budget: ₹6.5 lakh</h3>Tech 1.5, campus ops 1.5, offers 2, safety and legal 0.5, marketing 0.5, buffer 0.5.</div></div>
+<p>Needs authorised Swiggy and MCP access, restaurant and campus approval, and FSSAI and legal review.</p></section>
+<script>
+const $=id=>document.getElementById(id),pools={};
+const key=()=>$('zone').value+$('food').value;
+const pool=()=>pools[key()]||(pools[key()]={n:3,pin:null});
+const off=n=>n>=11?20:n>=7?10:n>=4?5:0;
+function mate(){const p=pool(),[name,base]=$('food').value.split(','),d=off(p.n),next=[4,7,11].find(x=>x>p.n);
+$('title').textContent=name+' pool at '+$('zone').value;
+$('status').textContent=p.n+' paid orders. '+(next?(next-p.n)+' more to unlock the next tier.':'Top tier unlocked.');
+$('ladder').innerHTML=[[1,'1–3: full price'],[4,'4–6: 5% off'],[7,'7–10: 10% off'],[11,'11–15: 20% off']].map(t=>`<div class="${off(t[0])==d?'on':''}">${t[1]}</div>`).join('');
+$('price').textContent='₹'+Math.round(base*(100-d)/100);
+$('join').disabled=!!p.pin;$('friend').disabled=p.n>=15;
+$('pin').textContent=p.pin?'You’re in. Your handover PIN is '+p.pin+' (demo, no money taken).':''}
+$('join').onclick=()=>{const p=pool();if(p.n<15){p.n++;p.pin=1000+Math.random()*9000|0}mate()};
+$('friend').onclick=()=>{pool().n++;mate()};$('zone').onchange=$('food').onchange=mate;
+function batch(){const d=+$('delay').value,w=+$('wait').value;$('dv').textContent=d;$('wv').textContent=w;
+const o=[['Belgian Waffle',38],['Keventers',41],['Wow! China',44+d]].sort((a,b)=>a[1]-b[1]),t=[];
+o.forEach(x=>{const l=t[t.length-1];l&&x[1]-l[0][1]<=w?l.push(x):t.push([x])});
+const time=m=>m<60?'8:'+m:'9:'+String(m-60).padStart(2,'0');
+$('trips').innerHTML=t.map((g,i)=>`<div class="box"><h3>Trip ${i+1}: ${g.length>1?g.length+' orders batched':'single order'}</h3>${g.map(x=>x[0]+', ready '+time(x[1])+' PM').join('<br>')}</div>`).join('')}
+$('delay').oninput=$('wait').oninput=batch;
+let q,sec;function lc(){const open=q>0&&sec>0;$('left').textContent=' '+(sec>0?q+' left, closes in '+sec+'s':'Closed: safe window ended');$('buy').disabled=!open}
+function reset(){q=5;sec=90;$('code').textContent='';lc()}
+$('buy').onclick=()=>{if(q>0&&sec>0){q--;$('code').textContent='Reserved. Collection code LC-'+(100+Math.random()*900|0);lc()}};
+$('reset').onclick=reset;setInterval(()=>{if(sec>0){sec--;lc()}},1000);
+function impact(){const s=+$('s').value,f=+$('f').value,k=+$('k').value,n=Math.round(s*f*k*12/52);$('sv').textContent=s;$('fv').textContent=f;$('kv').textContent=k;$('orders').textContent=n.toLocaleString('en-IN');$('gmv').textContent='₹'+(n*200/1e5).toFixed(1)+' lakh'}
+$('s').oninput=$('f').oninput=$('k').oninput=impact;
+mate();batch();reset();impact();
+</script></body></html>
